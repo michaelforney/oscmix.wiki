@@ -1,5 +1,8 @@
 # Capturing TotalMix FX traffic
 
+This proceduce requires a Linux system with a UDC, such as Raspberry
+Pi 4, 5, or Zero, as well as normal host USB ports.
+
 Run the following to create a MIDI gadget that mirrors a UCX II.
 
 ```sh
