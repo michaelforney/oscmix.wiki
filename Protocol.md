@@ -11,7 +11,7 @@ The protocol details were obtained by inspecting USB traffic between
 TotalMix FX (version 1.86) and a UCX II. For CC-mode, the iPad
 version of TotalMix FX was used; a Raspberry Pi and Linux's USB
 gadget MIDI function were used to capture the SysEx packets. See
-[capture.md](capture.md) for more details.
+[Capture](Capture) for more details.
 
 This document is not official in any way, and the information
 presented here may be subtly off, or just plain wrong.
