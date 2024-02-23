@@ -1,0 +1,250 @@
+# Registers
+
+## Inputs
+
+| Register | Description                | Details                                    |
+| -------- | -------------------------- | ------------------------------------------ |
+| 0000     | AN 1 mute                  | 0=off 1=on                                 |
+| 0001     | AN 1 fx send               | 1/10 fixed point, -65.0dB-0.0dB            |
+| 0002     | AN 1 stereo                | 0=off 1=on                                 |
+| 0003     | AN 1 record                | 0=off 1=on                                 |
+| 0004     | AN 1 play channel          | 0=off 1=1/2 2=2/3 ... 59=59/60             |
+| 0005     | AN 1 width                 | 1/100 fixed point, -1.00-1.00              |
+| 0006     | AN 1 msproc                | 0=off 1=on                                 |
+| 0007     | AN 1 phase invert          | 0=off 1=on                                 |
+| 0008     | AN 1 gain                  | 1/10 fixed point, 0.0dB-12.0dB             |
+| 0009     | AN 1 level                 | 0=+4dBu 1=Lo Gain                          |
+| 000C     | AN 1 low cut enabled       | 0=off 1=on                                 |
+| 000D     | AN 1 low cut freq          | 20Hz-500Hz                                 |
+| 000E     | AN 1 low cut slope         | 0=6dB/oct 1=12dB/oct 2=18dB/oct 3=24dB/oct |
+| 000F     | AN 1 eq enabled            | 0=off 1=on                                 |
+| 0010     | AN 1 eq band 1 type        | 0=Peak 1=Low Shelf 2=High Pass 3=Low Pass  |
+| 0011     | AN 1 eq band 1 gain        | 1/10 fixed point, -20.0dB-20.0dB           |
+| 0012     | AN 1 eq band 1 freq        | 20Hz-20000Hz                               |
+| 0013     | AN 1 eq band 1 q           | 1/10 fixed point, 0.4-9.9                  |
+| 0014     | AN 1 eq band 2 gain        | 1/10 fixed point, -20.0dB-20.0dB           |
+| 0015     | AN 1 eq band 2 freq        | 20Hz-20000Hz                               |
+| 0016     | AN 1 eq band 2 q           | 1/10 fixed point, 0.4-9.9                  |
+| 0017     | AN 1 eq band 3 type        | 0=Peak 1=High Shelf 2=Low Pass 3=High Pass |
+| 0018     | AN 1 eq band 3 gain        | 1/10 fixed point, -20.0dB-20.0dB           |
+| 0019     | AN 1 eq band 3 freq        | 20Hz-20000Hz                               |
+| 001A     | AN 1 eq band 3 q           | 1/10 fixed point, 0.4-9.9                  |
+| 001B     | AN 1 dynamics enabled      | 0=off 1=on                                 |
+| 001C     | AN 1 dynamics gain         | 1/10 fixed point, -30.0dB-30.0dB           |
+| 001D     | AN 1 dynamics attack       | 0-200                                      |
+| 001E     | AN 1 dynamics release      | 100-999                                    |
+| 001F     | AN 1 dynamics comp. thres. | 1/10 fixed point, -60.0dB-0.0dB            |
+| 0020     | AN 1 dynamics comp. ratio  | 1/10 fixed point, 1.0-10.0                 |
+| 0021     | AN 1 dynamics exp. thres.  | 1/10 fixed point, -99.0dB--20.0dB          |
+| 0022     | AN 1 dynamics exp. ratio   | 1/10 fixed point, 1.0-10.0                 |
+| 0023     | AN 1 autolevel enabled     | 0=off 1=on                                 |
+| 0024     | AN 1 autolevel max gain    | 1/10 fixed point, 0.0dB-18.0dB             |
+| 0025     | AN 1 autolevel headroom    | 1/10 fixed point, 3.0dB-12.0dB             |
+| 0026     | AN 1 autolevel rise time   | 1/10 fixed point, 0.1-9.9                  |
+| 0030     | AN 2 mute                  | 0=off 1=on                                 |
+| ...      | ...                        | ...                                        |
+| 0060     | AN 3                       |                                            |
+| 0090     | AN 4                       |                                            |
+| 00C0     | AN 5                       |                                            |
+| 00F0     | AN 6                       |                                            |
+| 0120     | AN 7                       |                                            |
+| 0150     | AN 8                       |                                            |
+| 0180     | Mic 9                      |                                            |
+| 0189     | Mic 9 48v                  | 0=off 1=on                                 |
+| 018A     | Mic 9 hi-z                 | 0=off 1=on                                 |
+| 018B     | Mic 9 autoset              | 0=off 1=on                                 |
+| 01B0     | Mic 10                     |                                            |
+| 01E0     | Mic 11                     |                                            |
+| 0210     | Mic 12                     |                                            |
+| 0240     | AES L                      |                                            |
+| 0270     | AES R                      |                                            |
+| 02A0     | ADAT 1                     |                                            |
+| 02D0     | ADAT 2                     |                                            |
+| 0300     | ADAT 3                     |                                            |
+| 0330     | ADAT 4                     |                                            |
+| 0360     | ADAT 5                     |                                            |
+| 0390     | ADAT 6                     |                                            |
+| 03C0     | ADAT 7                     |                                            |
+| 03F0     | ADAT 8                     |                                            |
+| 0420     | ADAT 9                     |                                            |
+| 0450     | ADAT 10                    |                                            |
+| 0480     | ADAT 11                    |                                            |
+| 04B0     | ADAT 12                    |                                            |
+| 04E0     | ADAT 13                    |                                            |
+| 0510     | ADAT 14                    |                                            |
+| 0540     | ADAT 15                    |                                            |
+| 0570     | ADAT 16                    |                                            |
+
+### Outputs
+
+| Register | Description                | Details                                    |
+| -------- | -------------------------- | ------------------------------------------ |
+| 05A0     | AN 1 volume                | 1/10 fixed point, -65.0dB-6.0dB            |
+| 05A1     | AN 1 balance               | -100-100                                   |
+| 05A2     | AN 1 mute                  | 0=off 1=on                                 |
+| 05A3     | AN 1 fx return             | 1/10 fixed point, -65.0dB-0.0dB            |
+| 05A4     | AN 1 stereo                | 0=off 1=on                                 |
+| 05A5     | AN 1 record                | 0=off 1=on                                 |
+| 05A6     | AN 1 play channel          | 0=off 1=1/2 2=2/3 ... 59=59/60             |
+| 05A7     | AN 1 phase invert          | 0=off 1=invert                             |
+| 05A8     | AN 1 level                 | 0=-10dBV, 1=+4dBu, 2=Hi Gain 3=+24dBu      |
+| 05AC     | AN 1 low cut enabled       | 0=off 1=on                                 |
+| 05AD     | AN 1 low cut freq          | 20Hz-500Hz                                 |
+| 05AE     | AN 1 low cut slope         | 0=6dB/oct 1=12dB/oct 2=18dB/oct 3=24dB/oct |
+| 05AF     | AN 1 eq enabled            | 0=off 1=on                                 |
+| 05B0     | AN 1 eq band 1 type        | 0=Peak 1=Low Shelf 2=High Pass 3=Low Pass  |
+| 05B1     | AN 1 eq band 1 gain        | 1/10 fixed point, -20.0dB-20.0dB           |
+| 05B2     | AN 1 eq band 1 freq        | 20Hz-20000Hz                               |
+| 05B3     | AN 1 eq band 1 q           | 1/10 fixed point, 0.4-9.9                  |
+| 05B4     | AN 1 eq band 2 gain        | 1/10 fixed point, -20.0dB-20.0dB           |
+| 05B5     | AN 1 eq band 2 freq        | 20Hz-20000Hz                               |
+| 05B6     | AN 1 eq band 2 q           | 1/10 fixed point, 0.4-9.9                  |
+| 05B7     | AN 1 eq band 3 type        | 0=Peak 1=High Shelf 2=Low Pass 3=High Pass |
+| 05B8     | AN 1 eq band 3 gain        | 1/10 fixed point, -20.0dB-20.0dB           |
+| 05B9     | AN 1 eq band 3 freq        | 20Hz-20000Hz                               |
+| 05BA     | AN 1 eq band 3 q           | 1/10 fixed point, 0.4-9.9                  |
+| 05BB     | AN 1 dynamics enabled      | 0=off 1=on                                 |
+| 05BC     | AN 1 dynamics gain         | 1/10 fixed point, -30.0dB-30.0dB           |
+| 05BD     | AN 1 dynamics attack       | 0-200                                      |
+| 05BE     | AN 1 dynamics release      | 100-999                                    |
+| 05BF     | AN 1 dynamics comp. thres. | 1/10 fixed point, -60.0dB-0.0dB            |
+| 05C0     | AN 1 dynamics comp. ratio  | 1/10 fixed point, 1.0-10.0                 |
+| 05C1     | AN 1 dynamics exp. thres.  | 1/10 fixed point, -99.0dB--20.0dB          |
+| 05C2     | AN 1 dynamics exp. ratio   | 1/10 fixed point, 1.0-10.0                 |
+| 05C3     | AN 1 autolevel enabled     | 0=off 1=on                                 |
+| 05C4     | AN 1 autolevel max gain    | 1/10 fixed point, 0.0dB-18.0dB             |
+| 05C5     | AN 1 autolevel headroom    | 1/10 fixed point, 3.0dB-12.0dB             |
+| 0556     | AN 1 autolevel rise time   | 1/10 fixed point, 0.1-9.9                  |
+| 1EA0-1EB7 | AN 1 ?                    |                                            |
+| 1EC0-1EC3 | AN 1 ?                    |                                            |
+| 1EE0-1EFF | AN 1 ?                    |                                            |
+| 05D0     | AN 2 volume                | 1/10 fixed point, -65.0-6.0                |
+| ...      | ...                        | ...                                        |
+| 0600     | AN 3                       |                                            |
+| 0630     | AN 4                       |                                            |
+| 0660     | AN 5                       |                                            |
+| 0690     | AN 6                       |                                            |
+| 06C0     | AN 7                       |                                            |
+| 06F0     | AN 8                       |                                            |
+| 0720     | PH 9                       |                                            |
+| 0750     | PH 10                      |                                            |
+| 0780     | PH 11                      |                                            |
+| 07B0     | PH 12                      |                                            |
+| 07E0     | AES L                      |                                            |
+| 0810     | AES R                      |                                            |
+| 0840     | ADAT 1                     |                                            |
+| 0870     | ADAT 2                     |                                            |
+| 08A0     | ADAT 3                     |                                            |
+| 08D0     | ADAT 4                     |                                            |
+| 0900     | ADAT 5                     |                                            |
+| 0930     | ADAT 6                     |                                            |
+| 0960     | ADAT 7                     |                                            |
+| 0990     | ADAT 8                     |                                            |
+| 09C0     | ADAT 9                     |                                            |
+| 09F0     | ADAT 10                    |                                            |
+| 0A20     | ADAT 11                    |                                            |
+| 0A50     | ADAT 12                    |                                            |
+| 0A80     | ADAT 13                    |                                            |
+| 0AB0     | ADAT 14                    |                                            |
+| 0AE0     | ADAT 15                    |                                            |
+| 0B10     | ADAT 16                    |                                            |
+
+### Reverb
+
+| Register | Description                | Details                                    |
+| -------- | -------------------------- | ------------------------------------------ |
+| 3000     | reverb enabled             | 0=off 1=on                                 |
+| 3001     | reverb type                | 0=Small Room 1=Medium Room 2=Large Room 3=Walls 4=Shorty 5=Attack 6=Swagger 7=Old School 8=Echoistic 9=8plus9 10=Grand Wide 11=Thicker 12=Envelope 13=Gated 14=Space |
+| 3002     | reverb predelay            | 0-999                                      |
+| 3003     | reverb low cut             | 20Hz-500Hz                                 |
+| 3004     | reverb room scale          | 1/100 fixed point, 0.50-2.00 (type 0-11 only) |
+| 3005     | reverb attack              | 5-400 (envelope only)                      |
+| 3006     | reverb hold                | 5-400 (envelope, gated only)               |
+| 3007     | reverb release             | 5-500 (envelope, gated only)               |
+| 3008     | reverb high cut            | 2000Hz-20000Hz                             |
+| 3009     | reverb time                | 1/10 fixed point 0.1-4.9 (classic only)    |
+| 300A     | reverb high damp           | 2000Hz-20000Hz (classic only)              |
+| 300B     | reverb smooth              | 0-100                                      |
+| 300C     | reverb volume              | 1/10 fixed point, -65.0dB-6.0dB            |
+| 300D     | reverb width               | 1/100 fixed point, 0.00-1.00               |
+
+### Echo
+
+| Register | Description                | Details                                    |
+| -------- | -------------------------- | ------------------------------------------ |
+| 3014     | echo enabled               | 0=off 1=on                                 |
+| 3015     | echo type                  | 0=Stereo Echo 1=Stereo Cross 2=Pong Echo   |
+| 3016     | echo delay time            | 1/100 fixed point, 0.00-2.00               |
+| 3017     | echo feedback              | 0-100                                      |
+| 3018     | echo high cut              | 0=off 1=16k 2=12k 3=8k 4=4k 5=2k           |
+| 3019     | echo volume                | 1/10 fixed point, -65.0dB-6.0dB            |
+| 301A     | echo width                 | 1/100 fixed point, 0.00-1.00               |
+
+### Control Room
+
+| Register | Description                | Details                                    |
+| -------- | -------------------------- | ------------------------------------------ |
+| 3050     | main out                   | 0=off 1=AN 1/2 2=AN 3/4 ... 14=ADAT 15/16  |
+| 3051     | mute mono                  | 0=off 1=on                                 |
+| 3052     | mute enable                | 0=off 1=on                                 |
+| 3053     | main out dim               | 1/10 fixed point, -65.0dB-0.0dB            |
+| 3054     | dim                        | 0=off 1=on                                 |
+| 3055     | recall volume              | 1/10 fixed point, -65.0dB-0.0dB            |
+
+### Clock
+
+| Register | Description                | Details                                    |
+| -------- | -------------------------- | ------------------------------------------ |
+| 3064     | clock source               | 0=Internal 1=Word Clock 2=AES 3=ADAT 1 4=ADAT 2 |
+| 3065     | sample rate                | 0=32000 1=44100 2=48000 3=64000 4=88200 5=96000 6=128000 7=176400 8=192000 |
+| 3066     | word clock single speed    | 0=off 1=on                                 |
+| 3067     | word clock term            | 0=off 1=on                                 |
+
+### Hardware
+
+| Register | Description                | Details                                    |
+| -------- | -------------------------- | ------------------------------------------ |
+| 3078     | AES input                  | 0=XLR 1=Optical 2                          |
+| 3079     | optical out 2              | 0=ADAT 1=SPDIF 2=AES                       |
+| 307A     | AES channel status         | 0=Consumer 1=Professional                  |
+| 3D43     | standalone MIDI            |                                            |
+| 3D44     | CC-mode                    | 0=off 1=on                                 |
+| 3D45     | standalone ARC             |                                            |
+| 3D46     | optical out 1              | 0=ADAT 1=SPDIF                             |
+| 3E06     | store state                | 0910=slot 1 0911=slot 2 0912=slot 3 0913=slot 4 0914=slot 5 0915=slot 6 |
+| ?        | dump registers             | ?                                          |
+
+### Mixer
+
+| Register | Description                | Details                                    |
+| -------- | -------------------------- | ------------------------------------------ |
+| 4000     | AN 1 -> AN 1               |                                            |
+| 4040     | AN 2 -> AN 1               |                                            |
+| 4080     | AN 3 -> AN 1               |                                            |
+| 40C0     | AN 4 -> AN 1               |                                            |
+| 4100     | AN 5 -> AN 1               |                                            |
+| 4140     | AN 6 -> AN 1               |                                            |
+| 4180     | AN 7 -> AN 1               |                                            |
+| 41C0     | AN 8 -> AN 1               |                                            |
+| 4200     | Mic 9 -> AN 1              |                                            |
+| 4240     | Mic 10 -> AN 1             |                                            |
+| 4280     | Mic 11 -> AN 1             |                                            |
+| 42C0     | Mic 12 -> AN 1             |                                            |
+| 4300     | AES L -> AN 1              |                                            |
+| 4340     | AES R -> AN 1              |                                            |
+| 4380     | ADAT 1 -> AN 1             |                                            |
+| 43C0     | ADAT 2 -> AN 1             |                                            |
+| 4400     | ADAT 3 -> AN 1             |                                            |
+| 4440     | ADAT 4 -> AN 1             |                                            |
+| 4480     | ADAT 5 -> AN 1             |                                            |
+| 44C0     | ADAT 6 -> AN 1             |                                            |
+| 4500     | ADAT 7 -> AN 1             |                                            |
+| 4540     | ADAT 8 -> AN 1             |                                            |
+| 4580     | ADAT 9 -> AN 1             |                                            |
+| 45C0     | ADAT 10 -> AN 1            |                                            |
+| 4600     | ADAT 11 -> AN 1            |                                            |
+| 4640     | ADAT 12 -> AN 1            |                                            |
+| 4680     | ADAT 13 -> AN 1            |                                            |
+| 46C0     | ADAT 14 -> AN 1            |                                            |
+| 4700     | ADAT 15 -> AN 1            |                                            |
+| 4740     | ADAT 16 -> AN 1            |                                            |
