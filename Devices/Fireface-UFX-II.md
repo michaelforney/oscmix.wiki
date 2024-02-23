@@ -1,6 +1,6 @@
-# Registers
+## Registers
 
-## Inputs
+### Inputs
 
 | Register | Description                | Details                                    |
 | -------- | -------------------------- | ------------------------------------------ |

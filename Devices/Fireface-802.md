@@ -1,5 +1,3 @@
-# Fireface 802
-
 ## Registers
 
 ### Inputs
