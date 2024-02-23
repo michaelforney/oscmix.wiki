@@ -16,6 +16,9 @@ cd g1
 echo 0x2a39 > idVendor                    # set vendor id (RME)
 echo 0x3fd9 > idProduct                   # set product id (Fireface UCX II)
 
+mkdir strings/0x409
+echo 'Fireface UCX II (XXXXXXXX)' > strings/0x409/product # set product name
+
 mkdir functions/midi.usb0                 # add midi function
 echo 2 > functions/midi.usb0/in_ports     # with 2 input ports
 echo 2 > functions/midi.usb0/out_ports    # and 2 output ports
@@ -48,7 +51,7 @@ To remove the gadget, you can run the following:
 ```sh
 echo '' > UDC                             # unbind from udc
 rm configs/c.1/midi.usb0                  # detach midi function from config
-rmdir configs/c.1 functions/midi.usb0     # remove config and midi function
+rmdir strings/0x409 configs/c.1 functions/midi.usb0 # remove strings, config, and midi function
 cd ..
 rmdir g1                                  # remove gadget
 ```
