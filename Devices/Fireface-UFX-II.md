@@ -149,16 +149,48 @@
 | 0AE0     | ADAT 15                    |                                            |
 | 0B10     | ADAT 16                    |                                            |
 
-### Output Names
+### Channel Names
 
 | Register | Description                | Details                                    |
 | -------- | -------------------------- | ------------------------------------------ |
-| 28F0     | AN 1 name[0:1]             |                                            |
-| 28F1     | AN 1 name[2:3]             |                                            |
-| 28F2     | AN 1 name[4:5]             |                                            |
-| 28F3     | AN 1 name[6:7]             |                                            |
-| 28F4     | AN 1 name[8:9]             |                                            |
-| 28F5     | AN 1 name[10:11]           |                                            |
+|          | **Inputs**                 |                                            |
+| 2800     | AN 1 name[0:1]             |                                            |
+| 2801     | AN 1 name[2:3]             |                                            |
+| 2802     | AN 1 name[4:5]             |                                            |
+| 2803     | AN 1 name[6:7]             |                                            |
+| 2804     | AN 1 name[8:9]             |                                            |
+| 2805     | AN 1 name[10:11]           |                                            |
+| 2808     | AN 2 name                  |                                            |
+| 2810     | AN 3 name                  |                                            |
+| 2818     | AN 4 name                  |                                            |
+| 2820     | AN 5 name                  |                                            |
+| 2828     | AN 6 name                  |                                            |
+| 2830     | AN 7 name                  |                                            |
+| 2838     | AN 8 name                  |                                            |
+| 2940     | Mic 9 name                 |                                            |
+| 2948     | Mic 10 name                |                                            |
+| 2950     | Mic 11 name                |                                            |
+| 2958     | Mic 12 name                |                                            |
+| 2960     | AES L name                 |                                            |
+| 2968     | AES R name                 |                                            |
+| 2970     | ADAT 1                     |                                            |
+| 2978     | ADAT 2                     |                                            |
+| 2980     | ADAT 3                     |                                            |
+| 2988     | ADAT 4                     |                                            |
+| 2990     | ADAT 5                     |                                            |
+| 2998     | ADAT 6                     |                                            |
+| 29A0     | ADAT 7                     |                                            |
+| 29A8     | ADAT 8                     |                                            |
+| 29B0     | ADAT 9                     |                                            |
+| 29B8     | ADAT 10                    |                                            |
+| 29C0     | ADAT 11                    |                                            |
+| 29C8     | ADAT 12                    |                                            |
+| 29D0     | ADAT 13                    |                                            |
+| 29D8     | ADAT 14                    |                                            |
+| 29E0     | ADAT 15                    |                                            |
+| 29E8     | ADAT 16                    |                                            |
+|          | **Outputs**                |                                            |
+| 28F0     | AN 1 name                  |                                            |
 | 28F8     | AN 2 name                  |                                            |
 | 2900     | AN 3 name                  |                                            |
 | 2908     | AN 4 name                  |                                            |
@@ -256,6 +288,35 @@
 | 30BD     | AN 1 room EQ band 9 gain   | 1/10 fixed point, -20.0dB-20.0dB           |
 | 30BE     | AN 1 room EQ band 9 freq   | 20Hz-20000Hz                               |
 | 30BF     | AN 1 room EQ band 9 q      | 0.4-9.9                                    |
+| 30C0     | AN 2 room EQ               |                                            |
+| 30E0     | AN 3 room EQ               |                                            |
+| 3100     | AN 4 room EQ               |                                            |
+| 3120     | AN 5 room EQ               |                                            |
+| 3140     | AN 6 room EQ               |                                            |
+| 3160     | AN 7 room EQ               |                                            |
+| 3180     | AN 8 room EQ               |                                            |
+| 31A0     | PH 9 room EQ               |                                            |
+| 31C0     | PH 10 room EQ              |                                            |
+| 31E0     | PH 11 room EQ              |                                            |
+| 3200     | PH 12 room EQ              |                                            |
+| 3220     | AES L room EQ              |                                            |
+| 3240     | AES R room EQ              |                                            |
+| 3260     | ADAT 1 room EQ             |                                            |
+| 3280     | ADAT 2 room EQ             |                                            |
+| 32A0     | ADAT 3 room EQ             |                                            |
+| 32C0     | ADAT 4 room EQ             |                                            |
+| 32E0     | ADAT 5 room EQ             |                                            |
+| 3300     | ADAT 6 room EQ             |                                            |
+| 3320     | ADAT 7 room EQ             |                                            |
+| 3340     | ADAT 8 room EQ             |                                            |
+| 3360     | ADAT 9 room EQ             |                                            |
+| 3380     | ADAT 10 room EQ            |                                            |
+| 33A0     | ADAT 11 room EQ            |                                            |
+| 33C0     | ADAT 12 room EQ            |                                            |
+| 33E0     | ADAT 13 room EQ            |                                            |
+| 3400     | ADAT 14 room EQ            |                                            |
+| 3420     | ADAT 15 room EQ            |                                            |
+| 3440     | ADAT 16 room EQ            |                                            |
 
 ### Control Room
 
