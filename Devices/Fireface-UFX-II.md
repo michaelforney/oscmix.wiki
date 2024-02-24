@@ -88,6 +88,9 @@
 | 05A6     | AN 1 play channel          | 0=off 1=1/2 2=2/3 ... 59=59/60             |
 | 05A7     | AN 1 phase invert          | 0=off 1=invert                             |
 | 05A8     | AN 1 level                 | 0=-10dBV, 1=+4dBu, 2=Hi Gain 3=+24dBu      |
+| 05A9     | AN 1 crossfeed             | 0=off, 1-5                                 |
+| 05AA     | AN 1 ?                     |                                            |
+| 05AB     | AN 1 volume cal.           | 1/100 fixed point, -24.00dB-3.00dB         |
 | 05AC     | AN 1 low cut enabled       | 0=off 1=on                                 |
 | 05AD     | AN 1 low cut freq          | 20Hz-500Hz                                 |
 | 05AE     | AN 1 low cut slope         | 0=6dB/oct 1=12dB/oct 2=18dB/oct 3=24dB/oct |
@@ -146,6 +149,46 @@
 | 0AE0     | ADAT 15                    |                                            |
 | 0B10     | ADAT 16                    |                                            |
 
+### Output Names
+
+| Register | Description                | Details                                    |
+| -------- | -------------------------- | ------------------------------------------ |
+| 28F0     | AN 1 name[0:1]             |                                            |
+| 28F1     | AN 1 name[2:3]             |                                            |
+| 28F2     | AN 1 name[4:5]             |                                            |
+| 28F3     | AN 1 name[6:7]             |                                            |
+| 28F4     | AN 1 name[8:9]             |                                            |
+| 28F5     | AN 1 name[10:11]           |                                            |
+| 28F8     | AN 2 name                  |                                            |
+| 2900     | AN 3 name                  |                                            |
+| 2908     | AN 4 name                  |                                            |
+| 2910     | AN 5 name                  |                                            |
+| 2918     | AN 6 name                  |                                            |
+| 2920     | AN 7 name                  |                                            |
+| 2928     | AN 8 name                  |                                            |
+| 2930     | PH 9 name                  |                                            |
+| 2938     | PH 10 name                 |                                            |
+| 2940     | PH 11 name                 |                                            |
+| 2948     | PH 12 name                 |                                            |
+| 2950     | AES L name                 |                                            |
+| 2958     | AES R name                 |                                            |
+| 2960     | ADAT 1                     |                                            |
+| 2968     | ADAT 2                     |                                            |
+| 2970     | ADAT 3                     |                                            |
+| 2978     | ADAT 4                     |                                            |
+| 2980     | ADAT 5                     |                                            |
+| 2988     | ADAT 6                     |                                            |
+| 2990     | ADAT 7                     |                                            |
+| 2998     | ADAT 8                     |                                            |
+| 29A0     | ADAT 9                     |                                            |
+| 29A8     | ADAT 10                    |                                            |
+| 29B0     | ADAT 11                    |                                            |
+| 29B8     | ADAT 12                    |                                            |
+| 29C0     | ADAT 13                    |                                            |
+| 29C8     | ADAT 14                    |                                            |
+| 29D0     | ADAT 15                    |                                            |
+| 29D8     | ADAT 16                    |                                            |
+
 ### Reverb
 
 | Register | Description                | Details                                    |
@@ -177,6 +220,43 @@
 | 3019     | echo volume                | 1/10 fixed point, -65.0dB-6.0dB            |
 | 301A     | echo width                 | 1/100 fixed point, 0.00-1.00               |
 
+### Room EQ
+
+| Register | Description                | Details                                    |
+| -------- | -------------------------- | ------------------------------------------ |
+| 30A0     | AN 1 delay                 | 1/100 fixed point, 0.00ms-42.50ms          |
+| 30A1     | AN 1 room EQ enable        | 0=off 1=on                                 |
+| 30A2     | AN 1 room EQ band 1 type   | 0=Bell 1=Low Shelf 2=High Pass 3=Low Pass  |
+| 30A3     | AN 1 room EQ band 1 gain   | 1/10 fixed point, -20.0dB-20.0dB           |
+| 30A4     | AN 1 room EQ band 1 freq   | 20Hz-20000Hz                               |
+| 30A5     | AN 1 room EQ band 1 q      | 0.4-9.9                                    |
+| 30A6     | AN 1 room EQ band 2 gain   | 1/10 fixed point, -20.0dB-20.0dB           |
+| 30A7     | AN 1 room EQ band 2 freq   | 20Hz-20000Hz                               |
+| 30A8     | AN 1 room EQ band 2 q      | 0.4-9.9                                    |
+| 30A9     | AN 1 room EQ band 3 gain   | 1/10 fixed point, -20.0dB-20.0dB           |
+| 30AA     | AN 1 room EQ band 3 freq   | 20Hz-20000Hz                               |
+| 30AB     | AN 1 room EQ band 3 q      | 0.4-9.9                                    |
+| 30AC     | AN 1 room EQ band 4 gain   | 1/10 fixed point, -20.0dB-20.0dB           |
+| 30AD     | AN 1 room EQ band 4 freq   | 20Hz-20000Hz                               |
+| 30AE     | AN 1 room EQ band 4 q      | 0.4-9.9                                    |
+| 30AF     | AN 1 room EQ band 5 gain   | 1/10 fixed point, -20.0dB-20.0dB           |
+| 30B0     | AN 1 room EQ band 5 freq   | 20Hz-20000Hz                               |
+| 30B1     | AN 1 room EQ band 5 q      | 0.4-9.9                                    |
+| 30B2     | AN 1 room EQ band 6 gain   | 1/10 fixed point, -20.0dB-20.0dB           |
+| 30B3     | AN 1 room EQ band 6 freq   | 20Hz-20000Hz                               |
+| 30B4     | AN 1 room EQ band 6 q      | 0.4-9.9                                    |
+| 30B5     | AN 1 room EQ band 7 gain   | 1/10 fixed point, -20.0dB-20.0dB           |
+| 30B6     | AN 1 room EQ band 7 freq   | 20Hz-20000Hz                               |
+| 30B7     | AN 1 room EQ band 7 q      | 0.4-9.9                                    |
+| 30B8     | AN 1 room EQ band 8 type   | 0=Bell 1=High Shelf 2=Low Pass 3=High Pass |
+| 30B9     | AN 1 room EQ band 8 gain   | 1/10 fixed point, -20.0dB-20.0dB           |
+| 30BA     | AN 1 room EQ band 8 freq   | 20Hz-20000Hz                               |
+| 30BB     | AN 1 room EQ band 8 q      | 0.4-9.9                                    |
+| 30BC     | AN 1 room EQ band 9 type   | 0=Bell 1=High Shelf 2=Low Pass 3=High Pass |
+| 30BD     | AN 1 room EQ band 9 gain   | 1/10 fixed point, -20.0dB-20.0dB           |
+| 30BE     | AN 1 room EQ band 9 freq   | 20Hz-20000Hz                               |
+| 30BF     | AN 1 room EQ band 9 q      | 0.4-9.9                                    |
+
 ### Control Room
 
 | Register | Description                | Details                                    |
@@ -202,12 +282,16 @@
 | Register | Description                | Details                                    |
 | -------- | -------------------------- | ------------------------------------------ |
 | 3078     | AES input                  | 0=XLR 1=Optical 2                          |
-| 3079     | optical out 2              | 0=ADAT 1=SPDIF 2=AES                       |
 | 307A     | AES channel status         | 0=Consumer 1=Professional                  |
-| 3D43     | standalone MIDI            |                                            |
-| 3D44     | CC-mode                    | 0=off 1=on                                 |
-| 3D45     | standalone ARC             |                                            |
-| 3D46     | optical out 1              | 0=ADAT 1=SPDIF                             |
+| 3087     | optical out 1              | 0=ADAT 1=SPDIF                             |
+| 3088     | optical out 2              | 0=ADAT 1=SPDIF 2=AES                       |
+| 3200     | DSP version/load           | [0:7]=DSP load [8:15]=DSP version          |
+| 3201     | DSP function available     |                                            |
+| 3202     | DSP function overload      | [8:15]=channel                             |
+| 3203     | ARC encoder delta          |                                            |
+| 3D43?    | standalone MIDI            |                                            |
+| 3D44?    | CC-mode                    | 0=off 1=on                                 |
+| 3D45?    | standalone ARC             |                                            |
 | 3E00     | cue                        | FFFF=no cue, [0:7]=cue to [8:15]=cue from  |
 | 3E02     | ARC USB LEDs               |                                            |
 | 3E03     | dump registers             | 234A                                       |
