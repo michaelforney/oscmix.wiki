@@ -115,8 +115,38 @@
 | 1E83     | AN 1 autolevel rise time   | 1/10 fixed point, 0.1-9.9                  |
 | 1EA0-1EB7 | AN 1 ?                    |                                            |
 | 1EC0-1EC3 | AN 1 ?                    |                                            |
-| 1EE0-1EFF | AN 1 ?                    |                                            |
-| 1F00     | AN 2 volume                | 1/10 fixed point, -65.0-6.0                |
+| 1EE0     | AN 1 → AN 1 volume         | [0:3]=? [4:15]=1/10 fixed point, -65.0dB-6.0dB |
+| 1EE1     | AN 2 → AN 1 volume         |                                            |
+| 1EE2     | AN 3 → AN 1 volume         |                                            |
+| 1EE3     | AN 4 → AN 1 volume         |                                            |
+| 1EE4     | AN 5 → AN 1 volume         |                                            |
+| 1EE5     | AN 6 → AN 1 volume         |                                            |
+| 1EE6     | AN 7 → AN 1 volume         |                                            |
+| 1EE7     | AN 8 → AN 1 volume         |                                            |
+| 1EE8     | Mic 9 → AN 1 volume        |                                            |
+| 1EE9     | Mic 10 → AN 1 volume       |                                            |
+| 1EEA     | Mic 11 → AN 1 volume       |                                            |
+| 1EEB     | Mic 12 → AN 1 volume       |                                            |
+| 1EEC     | AES L → AN 1 volume        |                                            |
+| 1EED     | AES R → AN 1 volume        |                                            |
+| 1EEE     | ADAT 1 → AN 1 volume       |                                            |
+| 1EEF     | ADAT 2 → AN 1 volume       |                                            |
+| 1EF0     | ADAT 3 → AN 1 volume       |                                            |
+| 1EF1     | ADAT 4 → AN 1 volume       |                                            |
+| 1EF2     | ADAT 5 → AN 1 volume       |                                            |
+| 1EF3     | ADAT 6 → AN 1 volume       |                                            |
+| 1EF4     | ADAT 7 → AN 1 volume       |                                            |
+| 1EF5     | ADAT 8 → AN 1 volume       |                                            |
+| 1EF6     | ADAT 9 → AN 1 volume       |                                            |
+| 1EF7     | ADAT 10 → AN 1 volume      |                                            |
+| 1EF8     | ADAT 11 → AN 1 volume      |                                            |
+| 1EF9     | ADAT 12 → AN 1 volume      |                                            |
+| 1EFA     | ADAT 13 → AN 1 volume      |                                            |
+| 1EFB     | ADAT 14 → AN 1 volume      |                                            |
+| 1EFC     | ADAT 15 → AN 1 volume      |                                            |
+| 1EFD     | ADAT 16 → AN 1 volume      |                                            |
+| 1EFD-1EFF | AN 1 ?                    |                                            |
+| 1F00     | AN 2 volume                | 1/10 fixed point, -65.0dB-6.0dB            |
 | ...      | ...                        | ...                                        |
 | 2000     | AN 3                       |                                            |
 | 2100     | AN 4                       |                                            |
@@ -215,62 +245,139 @@
 
 | Register | Description                | Details                                    |
 | -------- | -------------------------- | ------------------------------------------ |
-| 4000     | AN 1 → AN 1                |                                            |
-| 4001     | AN 2 → AN 1                |                                            |
-| 4002     | AN 3 → AN 1                |                                            |
-| 4003     | AN 4 → AN 1                |                                            |
-| 4004     | AN 5 → AN 1                |                                            |
-| 4005     | AN 6 → AN 1                |                                            |
-| 4006     | AN 7 → AN 1                |                                            |
-| 4007     | AN 8 → AN 1                |                                            |
-| 4008     | Mic 9 → AN 1               |                                            |
-| 4009     | Mic 10 → AN 1              |                                            |
-| 400A     | Mic 11 → AN 1              |                                            |
-| 400B     | Mic 12 → AN 1              |                                            |
-| 400C     | AES L → AN 1               |                                            |
-| 400D     | AES R → AN 1               |                                            |
-| 400E     | ADAT 1 → AN 1              |                                            |
-| 400F     | ADAT 2 → AN 1              |                                            |
-| 4010     | ADAT 3 → AN 1              |                                            |
-| 4011     | ADAT 4 → AN 1              |                                            |
-| 4012     | ADAT 5 → AN 1              |                                            |
-| 4013     | ADAT 6 → AN 1              |                                            |
-| 4014     | ADAT 7 → AN 1              |                                            |
-| 4015     | ADAT 8 → AN 1              |                                            |
-| 4016     | ADAT 9 → AN 1              |                                            |
-| 4017     | ADAT 10 → AN 1             |                                            |
-| 4018     | ADAT 11 → AN 1             |                                            |
-| 4019     | ADAT 12 → AN 1             |                                            |
-| 401A     | ADAT 13 → AN 1             |                                            |
-| 401B     | ADAT 14 → AN 1             |                                            |
-| 401C     | ADAT 15 → AN 1             |                                            |
-| 401D     | ADAT 16 → AN 1             |                                            |
-| 4040     | AN 1 → AN 2                |                                            |
-| 4080     | AN 1 → AN 3                |                                            |
-| 40C0     | AN 1 → AN 4                |                                            |
-| 4100     | AN 1 → AN 5                |                                            |
-| 4140     | AN 1 → AN 6                |                                            |
-| 4180     | AN 1 → AN 7                |                                            |
-| 41C0     | AN 1 → AN 8                |                                            |
-| 4200     | AN 1 → PH 9                |                                            |
-| 4240     | AN 1 → PH 10               |                                            |
-| 4280     | AN 1 → PH 11               |                                            |
-| 42C0     | AN 1 → AES L               |                                            |
-| 4300     | AN 1 → AES R               |                                            |
-| 4340     | AN 1 → ADAT 1              |                                            |
-| 4380     | AN 1 → ADAT 2              |                                            |
-| 43C0     | AN 1 → ADAT 3              |                                            |
-| 4400     | AN 1 → ADAT 4              |                                            |
-| 4440     | AN 1 → ADAT 5              |                                            |
-| 4480     | AN 1 → ADAT 6              |                                            |
-| 44C0     | AN 1 → ADAT 7              |                                            |
-| 4500     | AN 1 → ADAT 8              |                                            |
-| 4540     | AN 1 → ADAT 9              |                                            |
-| 4580     | AN 1 → ADAT 1              |                                            |
-| 45C0     | AN 1 → ADAT 10             |                                            |
-| 4600     | AN 1 → ADAT 11             |                                            |
-| 4640     | AN 1 → ADAT 12             |                                            |
-| 4680     | AN 1 → ADAT 13             |                                            |
-| 46C0     | AN 1 → ADAT 14             |                                            |
-| 4700     | AN 1 → ADAT 15             |                                            |
-| 4740     | AN 1 → ADAT 16             |                                            |
+| 4000     | IN AN 1 → AN 1             |                                            |
+| 4001     | IN AN 2 → AN 1             |                                            |
+| 4002     | IN AN 3 → AN 1             |                                            |
+| 4003     | IN AN 4 → AN 1             |                                            |
+| 4004     | IN AN 5 → AN 1             |                                            |
+| 4005     | IN AN 6 → AN 1             |                                            |
+| 4006     | IN AN 7 → AN 1             |                                            |
+| 4007     | IN AN 8 → AN 1             |                                            |
+| 4008     | IN Mic 9 → AN 1            |                                            |
+| 4009     | IN Mic 10 → AN 1           |                                            |
+| 400A     | IN Mic 11 → AN 1           |                                            |
+| 400B     | IN Mic 12 → AN 1           |                                            |
+| 400C     | IN AES L → AN 1            |                                            |
+| 400D     | IN AES R → AN 1            |                                            |
+| 400E     | IN ADAT 1 → AN 1           |                                            |
+| 400F     | IN ADAT 2 → AN 1           |                                            |
+| 4010     | IN ADAT 3 → AN 1           |                                            |
+| 4011     | IN ADAT 4 → AN 1           |                                            |
+| 4012     | IN ADAT 5 → AN 1           |                                            |
+| 4013     | IN ADAT 6 → AN 1           |                                            |
+| 4014     | IN ADAT 7 → AN 1           |                                            |
+| 4015     | IN ADAT 8 → AN 1           |                                            |
+| 4016     | IN ADAT 9 → AN 1           |                                            |
+| 4017     | IN ADAT 10 → AN 1          |                                            |
+| 4018     | IN ADAT 11 → AN 1          |                                            |
+| 4019     | IN ADAT 12 → AN 1          |                                            |
+| 401A     | IN ADAT 13 → AN 1          |                                            |
+| 401B     | IN ADAT 14 → AN 1          |                                            |
+| 401C     | IN ADAT 15 → AN 1          |                                            |
+| 401D     | IN ADAT 16 → AN 1          |                                            |
+| 4020     | PB AN 1 → AN 1             |                                            |
+| 4021     | PB AN 2 → AN 1             |                                            |
+| 4022     | PB AN 3 → AN 1             |                                            |
+| 4023     | PB AN 4 → AN 1             |                                            |
+| 4024     | PB AN 5 → AN 1             |                                            |
+| 4025     | PB AN 6 → AN 1             |                                            |
+| 4026     | PB AN 7 → AN 1             |                                            |
+| 4027     | PB AN 8 → AN 1             |                                            |
+| 4028     | PB PH 9 → AN 1             |                                            |
+| 4029     | PB PH 10 → AN 1            |                                            |
+| 402A     | PB PH 11 → AN 1            |                                            |
+| 402B     | PB PH 12 → AN 1            |                                            |
+| 402C     | PB AES L → AN 1            |                                            |
+| 402D     | PB AES R → AN 1            |                                            |
+| 402E     | PB ADAT 1 → AN 1           |                                            |
+| 402F     | PB ADAT 2 → AN 1           |                                            |
+| 4020     | PB ADAT 3 → AN 1           |                                            |
+| 4021     | PB ADAT 4 → AN 1           |                                            |
+| 4022     | PB ADAT 5 → AN 1           |                                            |
+| 4023     | PB ADAT 6 → AN 1           |                                            |
+| 4024     | PB ADAT 7 → AN 1           |                                            |
+| 4025     | PB ADAT 8 → AN 1           |                                            |
+| 4026     | PB ADAT 9 → AN 1           |                                            |
+| 4027     | PB ADAT 10 → AN 1          |                                            |
+| 4028     | PB ADAT 11 → AN 1          |                                            |
+| 4029     | PB ADAT 12 → AN 1          |                                            |
+| 402A     | PB ADAT 13 → AN 1          |                                            |
+| 402B     | PB ADAT 14 → AN 1          |                                            |
+| 402C     | PB ADAT 15 → AN 1          |                                            |
+| 402D     | PB ADAT 16 → AN 1          |                                            |
+| 4040     | IN AN 1 → AN 2             |                                            |
+| 4060     | PB AN 1 → AN 2             |                                            |
+| 4080     | IN AN 1 → AN 3             |                                            |
+| 40A0     | PB AN 1 → AN 3             |                                            |
+| 40C0     | IN AN 1 → AN 4             |                                            |
+| 40E0     | PB AN 1 → AN 4             |                                            |
+| 4100     | IN AN 1 → AN 5             |                                            |
+| 4120     | PB AN 1 → AN 5             |                                            |
+| 4140     | IN AN 1 → AN 6             |                                            |
+| 4160     | PB AN 1 → AN 6             |                                            |
+| 4180     | IN AN 1 → AN 7             |                                            |
+| 41A0     | PB AN 1 → AN 7             |                                            |
+| 41C0     | IN AN 1 → AN 8             |                                            |
+| 41E0     | PB AN 1 → AN 8             |                                            |
+| 4200     | IN AN 1 → PH 9             |                                            |
+| 4220     | PB AN 1 → PH 9             |                                            |
+| 4240     | IN AN 1 → PH 10            |                                            |
+| 4260     | PB AN 1 → PH 10            |                                            |
+| 4280     | IN AN 1 → PH 11            |                                            |
+| 42A0     | PB AN 1 → PH 11            |                                            |
+| 42C0     | IN AN 1 → PH 12            |                                            |
+| 42E0     | PB AN 1 → PH 12            |                                            |
+| 4300     | IN AN 1 → AES L            |                                            |
+| 4320     | PB AN 1 → AES L            |                                            |
+| 4340     | IN AN 1 → AES R            |                                            |
+| 4360     | PB AN 1 → AES R            |                                            |
+| 4380     | IN AN 1 → ADAT 1           |                                            |
+| 43A0     | PB AN 1 → ADAT 1           |                                            |
+| 43C0     | IN AN 1 → ADAT 2           |                                            |
+| 43E0     | PB AN 1 → ADAT 2           |                                            |
+| 4400     | IN AN 1 → ADAT 3           |                                            |
+| 4420     | PB AN 1 → ADAT 3           |                                            |
+| 4440     | IN AN 1 → ADAT 4           |                                            |
+| 4460     | PB AN 1 → ADAT 4           |                                            |
+| 4480     | IN AN 1 → ADAT 5           |                                            |
+| 44A0     | PB AN 1 → ADAT 5           |                                            |
+| 44C0     | IN AN 1 → ADAT 6           |                                            |
+| 44E0     | PB AN 1 → ADAT 6           |                                            |
+| 4500     | IN AN 1 → ADAT 7           |                                            |
+| 4520     | PB AN 1 → ADAT 7           |                                            |
+| 4540     | IN AN 1 → ADAT 8           |                                            |
+| 4560     | PB AN 1 → ADAT 8           |                                            |
+| 4580     | IN AN 1 → ADAT 9           |                                            |
+| 45A0     | PB AN 1 → ADAT 9           |                                            |
+| 45C0     | IN AN 1 → ADAT 10          |                                            |
+| 45E0     | PB AN 1 → ADAT 10          |                                            |
+| 4600     | IN AN 1 → ADAT 11          |                                            |
+| 4620     | PB AN 1 → ADAT 11          |                                            |
+| 4640     | IN AN 1 → ADAT 12          |                                            |
+| 4660     | PB AN 1 → ADAT 12          |                                            |
+| 4680     | IN AN 1 → ADAT 13          |                                            |
+| 46A0     | PB AN 1 → ADAT 13          |                                            |
+| 46C0     | IN AN 1 → ADAT 14          |                                            |
+| 46E0     | PB AN 1 → ADAT 14          |                                            |
+| 4700     | IN AN 1 → ADAT 15          |                                            |
+| 4720     | PB AN 1 → ADAT 15          |                                            |
+| 4740     | IN AN 1 → ADAT 16          |                                            |
+| 4760     | PB AN 1 → ADAT 16          |                                            |
+
+#### Mixer volume formulas
+
+Value format
+
+	[0:14]	signed 15-bit integer, phase-inverted if negative (only on playback channels and playback fxsend)
+	[15]	full scale reference, if set, 0x1000, otherwise 0x8000
+
+Decibel to register value
+
+	L = 10^(dB/20)
+	value = (L * 0x1000) | 0x8000  // if L > 0.5
+	         L * 0x8000            // otherwise
+
+Register value to decibel
+
+	dB = 20*log10((value & 0x7fff) / 0x1000) // if value & 0x8000
+	     20*log10(value / 0x8000)            // otherwise
