@@ -241,6 +241,8 @@
 
 ### State
 
+| Register | Description                | Details                                    |
+| -------- | -------------------------- | ------------------------------------------ |
 | 3F97     | store state                | 0910=slot 1 0911=slot 2 0912=slot 3 0913=slot 4 0914=slot 5 0915=slot 6 |
 | 3F98     | cue                        | [0:4]=cue from [5:9]=cue to [10:15]=always set? |
 | 3F99     | dump state                 | 0812                                       |
