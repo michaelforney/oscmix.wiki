@@ -13,15 +13,28 @@ cd /sys/kernel/config/usb_gadget
 mkdir g1                                  # create gadget
 cd g1
 
-echo 0x2a39 > idVendor                    # set vendor id (RME)
-echo 0x3fd9 > idProduct                   # set product id (Fireface UCX II)
+mkdir strings/0x409 functions/midi.usb0   # instantiate english strings and midi function
 
-mkdir strings/0x409
-echo 'Fireface UCX II (XXXXXXXX)' > strings/0x409/product # set product name
+# UCX II
+echo 0x2a39 > idVendor
+echo 0x3fd9 > idProduct
+echo 'Fireface UCX II (XXXXXXXX)' > strings/0x409/product
+echo 2 > functions/midi.usb0/in_ports     # 2 input ports
+echo 2 > functions/midi.usb0/out_ports    # 2 output ports
 
-mkdir functions/midi.usb0                 # add midi function
-echo 2 > functions/midi.usb0/in_ports     # with 2 input ports
-echo 2 > functions/midi.usb0/out_ports    # and 2 output ports
+# UFX II
+#echo 0x2a39 > idVendor
+#echo 0x3fd1 > idProduct
+#echo 'Fireface UFX II (23932050)' > strings/0x409/product
+#echo 3 > functions/midi.usb0/in_ports     # 3 input ports
+#echo 3 > functions/midi.usb0/out_ports    # 3 output ports
+
+# 802
+#echo 0x0424 > idVendor
+#echo 0x3fdd > idProduct
+#echo 'Fireface 802 (XXXXXXXX)' > strings/0x409/product
+#echo 2 > functions/midi.usb0/in_ports     # 2 input ports
+#echo 2 > functions/midi.usb0/out_ports    # 2 output ports
 
 mkdir configs/c.1                         # add config
 ln -s functions/midi.usb0 configs/c.1/    # attach midi function to config
