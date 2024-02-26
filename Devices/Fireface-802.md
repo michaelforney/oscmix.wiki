@@ -145,7 +145,7 @@
 | 1EFB     | ADAT 14 → AN 1 volume      |                                            |
 | 1EFC     | ADAT 15 → AN 1 volume      |                                            |
 | 1EFD     | ADAT 16 → AN 1 volume      |                                            |
-| 1EFD-1EFF | AN 1 ?                    |                                            |
+| 1EFE-1EFF | AN 1 ?                    |                                            |
 | 1F00     | AN 2 volume                | 1/10 fixed point, -65.0dB-6.0dB            |
 | ...      | ...                        | ...                                        |
 | 2000     | AN 3                       |                                            |
