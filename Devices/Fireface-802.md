@@ -238,8 +238,13 @@
 | 3D44     | CC-mode                    | 0=off 1=on                                 |
 | 3D45     | standalone ARC             |                                            |
 | 3D46     | optical out 1              | 0=ADAT 1=SPDIF                             |
+
+### State
+
 | 3F97     | store state                | 0910=slot 1 0911=slot 2 0912=slot 3 0913=slot 4 0914=slot 5 0915=slot 6 |
-| 3F99     | dump registers             | 0812                                       |
+| 3F98     | cue                        | [0:4]=cue from [5:9]=cue to [10:15]=always set? |
+| 3F99     | dump state                 | 0812                                       |
+| 3F9E     | arc leds                   |                                            |
 
 ### Mixer
 
@@ -291,20 +296,20 @@
 | 402D     | PB AES R → AN 1            |                                            |
 | 402E     | PB ADAT 1 → AN 1           |                                            |
 | 402F     | PB ADAT 2 → AN 1           |                                            |
-| 4020     | PB ADAT 3 → AN 1           |                                            |
-| 4021     | PB ADAT 4 → AN 1           |                                            |
-| 4022     | PB ADAT 5 → AN 1           |                                            |
-| 4023     | PB ADAT 6 → AN 1           |                                            |
-| 4024     | PB ADAT 7 → AN 1           |                                            |
-| 4025     | PB ADAT 8 → AN 1           |                                            |
-| 4026     | PB ADAT 9 → AN 1           |                                            |
-| 4027     | PB ADAT 10 → AN 1          |                                            |
-| 4028     | PB ADAT 11 → AN 1          |                                            |
-| 4029     | PB ADAT 12 → AN 1          |                                            |
-| 402A     | PB ADAT 13 → AN 1          |                                            |
-| 402B     | PB ADAT 14 → AN 1          |                                            |
-| 402C     | PB ADAT 15 → AN 1          |                                            |
-| 402D     | PB ADAT 16 → AN 1          |                                            |
+| 4030     | PB ADAT 3 → AN 1           |                                            |
+| 4031     | PB ADAT 4 → AN 1           |                                            |
+| 4032     | PB ADAT 5 → AN 1           |                                            |
+| 4033     | PB ADAT 6 → AN 1           |                                            |
+| 4034     | PB ADAT 7 → AN 1           |                                            |
+| 4035     | PB ADAT 8 → AN 1           |                                            |
+| 4036     | PB ADAT 9 → AN 1           |                                            |
+| 4037     | PB ADAT 10 → AN 1          |                                            |
+| 4038     | PB ADAT 11 → AN 1          |                                            |
+| 4039     | PB ADAT 12 → AN 1          |                                            |
+| 403A     | PB ADAT 13 → AN 1          |                                            |
+| 403B     | PB ADAT 14 → AN 1          |                                            |
+| 403C     | PB ADAT 15 → AN 1          |                                            |
+| 403D     | PB ADAT 16 → AN 1          |                                            |
 | 4040     | IN AN 1 → AN 2             |                                            |
 | 4060     | PB AN 1 → AN 2             |                                            |
 | 4080     | IN AN 1 → AN 3             |                                            |
@@ -363,6 +368,66 @@
 | 4720     | PB AN 1 → ADAT 15          |                                            |
 | 4740     | IN AN 1 → ADAT 16          |                                            |
 | 4760     | PB AN 1 → ADAT 16          |                                            |
+| 47A0     | PB AN 1 fx send left       |                                            |
+| 47A1     | PB AN 2 fx send left       |                                            |
+| 47A2     | PB AN 3 fx send left       |                                            |
+| 47A3     | PB AN 4 fx send left       |                                            |
+| 47A4     | PB AN 5 fx send left       |                                            |
+| 47A5     | PB AN 6 fx send left       |                                            |
+| 47A6     | PB AN 7 fx send left       |                                            |
+| 47A7     | PB AN 8 fx send left       |                                            |
+| 47A8     | PB PH 9 fx send left       |                                            |
+| 47A9     | PB PH 10 fx send left      |                                            |
+| 47AA     | PB PH 11 fx send left      |                                            |
+| 47AB     | PB PH 12 fx send left      |                                            |
+| 47AC     | PB AES L fx send left      |                                            |
+| 47AD     | PB AES L fx send left      |                                            |
+| 47AE     | PB ADAT 1 fx send left     |                                            |
+| 47AF     | PB ADAT 2 fx send left     |                                            |
+| 47B0     | PB ADAT 3 fx send left     |                                            |
+| 47B1     | PB ADAT 4 fx send left     |                                            |
+| 47B2     | PB ADAT 5 fx send left     |                                            |
+| 47B3     | PB ADAT 6 fx send left     |                                            |
+| 47B4     | PB ADAT 7 fx send left     |                                            |
+| 47B5     | PB ADAT 8 fx send left     |                                            |
+| 47B6     | PB ADAT 9 fx send left     |                                            |
+| 47B7     | PB ADAT 10 fx send left    |                                            |
+| 47B8     | PB ADAT 11 fx send left    |                                            |
+| 47B9     | PB ADAT 12 fx send left    |                                            |
+| 47BA     | PB ADAT 13 fx send left    |                                            |
+| 47BB     | PB ADAT 14 fx send left    |                                            |
+| 47BC     | PB ADAT 15 fx send left    |                                            |
+| 47BD     | PB ADAT 16 fx send left    |                                            |
+| 47E0     | PB AN 1 fx send right      |                                            |
+| 47E1     | PB AN 2 fx send right      |                                            |
+| 47E2     | PB AN 3 fx send right      |                                            |
+| 47E3     | PB AN 4 fx send right      |                                            |
+| 47E4     | PB AN 5 fx send right      |                                            |
+| 47E5     | PB AN 6 fx send right      |                                            |
+| 47E6     | PB AN 7 fx send right      |                                            |
+| 47E7     | PB AN 8 fx send right      |                                            |
+| 47E8     | PB PH 9 fx send right      |                                            |
+| 47E9     | PB PH 10 fx send right     |                                            |
+| 47EA     | PB PH 11 fx send right     |                                            |
+| 47EB     | PB PH 12 fx send right     |                                            |
+| 47EC     | PB AES L fx send right     |                                            |
+| 47ED     | PB AES L fx send right     |                                            |
+| 47EE     | PB ADAT 1 fx send right    |                                            |
+| 47EF     | PB ADAT 2 fx send right    |                                            |
+| 47F0     | PB ADAT 3 fx send right    |                                            |
+| 47F1     | PB ADAT 4 fx send right    |                                            |
+| 47F2     | PB ADAT 5 fx send right    |                                            |
+| 47F3     | PB ADAT 6 fx send right    |                                            |
+| 47F4     | PB ADAT 7 fx send right    |                                            |
+| 47F5     | PB ADAT 8 fx send right    |                                            |
+| 47F6     | PB ADAT 9 fx send right    |                                            |
+| 47F7     | PB ADAT 10 fx send right   |                                            |
+| 47F8     | PB ADAT 11 fx send right   |                                            |
+| 47F9     | PB ADAT 12 fx send right   |                                            |
+| 47FA     | PB ADAT 13 fx send right   |                                            |
+| 47FB     | PB ADAT 14 fx send right   |                                            |
+| 47FC     | PB ADAT 15 fx send right   |                                            |
+| 47FD     | PB ADAT 16 fx send right   |                                            |
 
 #### Mixer volume formulas
 
