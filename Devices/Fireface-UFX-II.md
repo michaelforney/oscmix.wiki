@@ -149,6 +149,38 @@
 | 0AE0     | ADAT 15                    |                                            |
 | 0B10     | ADAT 16                    |                                            |
 
+### Playbacks
+
+| Register | Description                | Details                                    |
+| -------- | -------------------------- | ------------------------------------------ |
+| 0B40     | AN 1 mute                  | 0=off 1=on                                 |
+| 0B41     | AN 1 fx send               | 1/10 fixed point, -65.0dB-0.0dB            |
+| 0B42     | AN 1 stereo                | 0=off 1=on                                 |
+| 0B43     | AN 1 width                 | 1/100 fixed point, -1.00-1.00              |
+| 0B44     | AN 1 ms proc               | 0=off 1=on                                 |
+| 0B45     | AN 1 phase invert          | 0=off 1=on                                 |
+| 0B4A     | AN 2                       |                                            |
+| 0B54     | AN 3                       |                                            |
+| 0B5E     | AN 4                       |                                            |
+| 0B68     | AN 5                       |                                            |
+| 0B72     | AN 6                       |                                            |
+| 0B7C     | AN 7                       |                                            |
+| 0B86     | AN 8                       |                                            |
+| 0B90     | PH 9                       |                                            |
+| 0B9A     | PH 10                      |                                            |
+| 0BA4     | PH 11                      |                                            |
+| 0BAE     | PH 12                      |                                            |
+| 0BB8     | AES L                      |                                            |
+| 0BC2     | AES R                      |                                            |
+| 0BCC     | ADAT 1                     |                                            |
+| 0BD6     | ADAT 2                     |                                            |
+| 0BE0     | ADAT 3                     |                                            |
+| 0BEA     | ADAT 4                     |                                            |
+| 0BF4     | ADAT 5                     |                                            |
+| 0BFE     | ADAT 6                     |                                            |
+| 0C08     | ADAT 7                     |                                            |
+| 0C12     | ADAT 8                     |                                            |
+
 ### Channel Names
 
 | Register | Description                | Details                                    |
@@ -344,6 +376,9 @@
 | -------- | -------------------------- | ------------------------------------------ |
 | 3078     | AES input                  | 0=XLR 1=Optical 2                          |
 | 307A     | AES channel status         | 0=Consumer 1=Professional                  |
+| 307D     | standalone MIDI            | 0=off 1=MIDI 1 2=MIDI 2                    |
+| 307E     | standalone ARC             | 0=volume 1=1s op 2=normal                  |
+| 307F     | LCD contrast               |                                            |
 | 3087     | optical out 1              | 0=ADAT 1=SPDIF                             |
 | 3088     | optical out 2              | 0=ADAT 1=SPDIF 2=AES                       |
 | 3200     | DSP version/load           | [0:7]=DSP load [8:15]=DSP version          |
@@ -353,6 +388,11 @@
 | 3D43?    | standalone MIDI            |                                            |
 | 3D44?    | CC-mode                    | 0=off 1=on                                 |
 | 3D45?    | standalone ARC             |                                            |
+
+### State
+
+| Register | Description                | Details                                    |
+| -------- | -------------------------- | ------------------------------------------ |
 | 3E00     | cue                        | FFFF=no cue, [0:7]=cue to [8:15]=cue from  |
 | 3E02     | ARC USB LEDs               |                                            |
 | 3E03     | dump registers             | 234A                                       |
@@ -365,50 +405,72 @@
 
 | Register | Description                | Details                                    |
 | -------- | -------------------------- | ------------------------------------------ |
-| 4000     | AN 1 → AN 1/2              | see Mixer value format                     |
-| 4001     | AN 1 → AN 3/4              |                                            |
-| 4002     | AN 1 → AN 5/6              |                                            |
-| 4003     | AN 1 → AN 7/8              |                                            |
-| 4004     | AN 1 → PH 9/10             |                                            |
-| 4005     | AN 1 → PH 11/12            |                                            |
-| 4006     | AN 1 → AES L/R             |                                            |
-| 4007     | AN 1 → ADAT 1/2            |                                            |
-| 4008     | AN 1 → ADAT 3/4            |                                            |
-| 4009     | AN 1 → ADAT 5/6            |                                            |
-| 400A     | AN 1 → ADAT 7/8            |                                            |
-| 400B     | AN 1 → ADAT 9/10           |                                            |
-| 400C     | AN 1 → ADAT 11/12          |                                            |
-| 400D     | AN 1 → ADAT 13/14          |                                            |
-| 400E     | AN 1 → ADAT 15/16          |                                            |
-| 4040     | AN 2 → AN 1/2              |                                            |
-| 4080     | AN 3 → AN 1/2              |                                            |
-| 40C0     | AN 4 → AN 1/2              |                                            |
-| 4100     | AN 5 → AN 1/2              |                                            |
-| 4140     | AN 6 → AN 1/2              |                                            |
-| 4180     | AN 7 → AN 1/2              |                                            |
-| 41C0     | AN 8 → AN 1/2              |                                            |
-| 4200     | Mic 9 → AN 1/2             |                                            |
-| 4240     | Mic 10 → AN 1/2            |                                            |
-| 4280     | Mic 11 → AN 1/2            |                                            |
-| 42C0     | Mic 12 → AN 1/2            |                                            |
-| 4300     | AES L → AN 1/2             |                                            |
-| 4340     | AES R → AN 1/2             |                                            |
-| 4380     | ADAT 1 → AN 1/2            |                                            |
-| 43C0     | ADAT 2 → AN 1/2            |                                            |
-| 4400     | ADAT 3 → AN 1/2            |                                            |
-| 4440     | ADAT 4 → AN 1/2            |                                            |
-| 4480     | ADAT 5 → AN 1/2            |                                            |
-| 44C0     | ADAT 6 → AN 1/2            |                                            |
-| 4500     | ADAT 7 → AN 1/2            |                                            |
-| 4540     | ADAT 8 → AN 1/2            |                                            |
-| 4580     | ADAT 9 → AN 1/2            |                                            |
-| 45C0     | ADAT 10 → AN 1/2           |                                            |
-| 4600     | ADAT 11 → AN 1/2           |                                            |
-| 4640     | ADAT 12 → AN 1/2           |                                            |
-| 4680     | ADAT 13 → AN 1/2           |                                            |
-| 46C0     | ADAT 14 → AN 1/2           |                                            |
-| 4700     | ADAT 15 → AN 1/2           |                                            |
-| 4740     | ADAT 16 → AN 1/2           |                                            |
+| 4000     | IN AN 1 → AN 1/2           | see [Mixer value format](#mixer-value-format) |
+| 4001     | IN AN 1 → AN 3/4           |                                            |
+| 4002     | IN AN 1 → AN 5/6           |                                            |
+| 4003     | IN AN 1 → AN 7/8           |                                            |
+| 4004     | IN AN 1 → PH 9/10          |                                            |
+| 4005     | IN AN 1 → PH 11/12         |                                            |
+| 4006     | IN AN 1 → AES L/R          |                                            |
+| 4007     | IN AN 1 → ADAT 1/2         |                                            |
+| 4008     | IN AN 1 → ADAT 3/4         |                                            |
+| 4009     | IN AN 1 → ADAT 5/6         |                                            |
+| 400A     | IN AN 1 → ADAT 7/8         |                                            |
+| 400B     | IN AN 1 → ADAT 9/10        |                                            |
+| 400C     | IN AN 1 → ADAT 11/12       |                                            |
+| 400D     | IN AN 1 → ADAT 13/14       |                                            |
+| 400E     | IN AN 1 → ADAT 15/16       |                                            |
+| 4040     | IN AN 2 → AN 1/2           |                                            |
+| 4080     | IN AN 3 → AN 1/2           |                                            |
+| 40C0     | IN AN 4 → AN 1/2           |                                            |
+| 4100     | IN AN 5 → AN 1/2           |                                            |
+| 4140     | IN AN 6 → AN 1/2           |                                            |
+| 4180     | IN AN 7 → AN 1/2           |                                            |
+| 41C0     | IN AN 8 → AN 1/2           |                                            |
+| 4200     | IN Mic 9 → AN 1/2          |                                            |
+| 4240     | IN Mic 10 → AN 1/2         |                                            |
+| 4280     | IN Mic 11 → AN 1/2         |                                            |
+| 42C0     | IN Mic 12 → AN 1/2         |                                            |
+| 4300     | IN AES L → AN 1/2          |                                            |
+| 4340     | IN AES R → AN 1/2          |                                            |
+| 4380     | IN ADAT 1 → AN 1/2         |                                            |
+| 43C0     | IN ADAT 2 → AN 1/2         |                                            |
+| 4400     | IN ADAT 3 → AN 1/2         |                                            |
+| 4440     | IN ADAT 4 → AN 1/2         |                                            |
+| 4480     | IN ADAT 5 → AN 1/2         |                                            |
+| 44C0     | IN ADAT 6 → AN 1/2         |                                            |
+| 4500     | IN ADAT 7 → AN 1/2         |                                            |
+| 4540     | IN ADAT 8 → AN 1/2         |                                            |
+| 4580     | IN ADAT 9 → AN 1/2         |                                            |
+| 45C0     | IN ADAT 10 → AN 1/2        |                                            |
+| 4600     | IN ADAT 11 → AN 1/2        |                                            |
+| 4640     | IN ADAT 12 → AN 1/2        |                                            |
+| 4680     | IN ADAT 13 → AN 1/2        |                                            |
+| 46C0     | IN ADAT 14 → AN 1/2        |                                            |
+| 4700     | IN ADAT 15 → AN 1/2        |                                            |
+| 4740     | IN ADAT 16 → AN 1/2        |                                            |
+| 4780     | PB AN 1 → AN 1/2           |                                            |
+| 47C0     | PB AN 2 → AN 1/2           |                                            |
+| 4800     | PB AN 3 → AN 1/2           |                                            |
+| 4840     | PB AN 4 → AN 1/2           |                                            |
+| 4880     | PB AN 5 → AN 1/2           |                                            |
+| 48C0     | PB AN 6 → AN 1/2           |                                            |
+| 4900     | PB AN 7 → AN 1/2           |                                            |
+| 4940     | PB AN 8 → AN 1/2           |                                            |
+| 4980     | PB Mic 9 → AN 1/2          |                                            |
+| 49C0     | PB Mic 10 → AN 1/2         |                                            |
+| 4A00     | PB Mic 11 → AN 1/2         |                                            |
+| 4A40     | PB Mic 12 → AN 1/2         |                                            |
+| 4A80     | PB AES L → AN 1/2          |                                            |
+| 4AC0     | PB AES R → AN 1/2          |                                            |
+| 4B00     | PB ADAT 1 → AN 1/2         |                                            |
+| 4B40     | PB ADAT 2 → AN 1/2         |                                            |
+| 4B80     | PB ADAT 3 → AN 1/2         |                                            |
+| 4BC0     | PB ADAT 4 → AN 1/2         |                                            |
+| 4C00     | PB ADAT 5 → AN 1/2         |                                            |
+| 4C40     | PB ADAT 6 → AN 1/2         |                                            |
+| 4C80     | PB ADAT 7 → AN 1/2         |                                            |
+| 4CC0     | PB ADAT 8 → AN 1/2         |                                            |
 
 #### Mixer value format
 
