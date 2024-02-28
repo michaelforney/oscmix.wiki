@@ -693,8 +693,8 @@
 | 5C40     | PB ADAT 6 → AN 1/2         |                                            |
 | 5C80     | PB ADAT 7 → AN 1/2         |                                            |
 | 5CC0     | PB ADAT 8 → AN 1/2         |                                            |
-| 5D00     | PB ADAT 7 → AN 1/2         |                                            |
-| 5D40     | PB ADAT 8 → AN 1/2         |                                            |
+| 5D00     | PB ADAT 9 → AN 1/2         |                                            |
+| 5D40     | PB ADAT 10 → AN 1/2        |                                            |
 
 #### Mixer value format
 
