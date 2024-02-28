@@ -117,7 +117,7 @@
 | 05C3     | AN 1 autolevel enabled     | 0=off 1=on                                 |
 | 05C4     | AN 1 autolevel max gain    | 1/10 fixed point, 0.0dB-18.0dB             |
 | 05C5     | AN 1 autolevel headroom    | 1/10 fixed point, 3.0dB-12.0dB             |
-| 0556     | AN 1 autolevel rise time   | 1/10 fixed point, 0.1-9.9                  |
+| 05C6     | AN 1 autolevel rise time   | 1/10 fixed point, 0.1-9.9                  |
 | 05D0     | AN 2 volume                | 1/10 fixed point, -65.0-6.0                |
 | ...      | ...                        | ...                                        |
 | 0600     | AN 3                       |                                            |
