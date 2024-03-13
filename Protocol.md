@@ -521,14 +521,23 @@ requests rather than writing to a bulk endpoint.
 3dff	[USB] written with cycling values 0x0000-0x000f, roughly 5 times a second
 3e00	cue	0xffff=no cue, [0:7]=cue to, [8:15]=cue from	[W] R?
 3e01	?
-3e02	control room status	[W]
-	[0]=?
-	[8]=main mono
-	[11]=external input
-	[12]=talkback
-	[13]=speaker B
-	[14]=dim enabled
-	[15]=?
+3e02	ARC LEDs	[W]
+	[0]=SNAP 1
+	[1]=SNAP 2
+	[2]=SNAP 3
+	[3]=SNAP 4
+	[4]=SNAP 5
+	[5]=SNAP 6
+	[6]=SNAP 7
+	[7]=SNAP 8
+	[8]=MONO
+	[9]=VOL PH 1
+	[10]=VOL PH 2
+	[11]=EXT INP
+	[12]=TALKBACK
+	[13]=SPEAKER B
+	[14]=DIM
+	[15]=unused?
 3e03	?
 3e04	0x67cd	trigger register dump	[W]
 3e05	?
