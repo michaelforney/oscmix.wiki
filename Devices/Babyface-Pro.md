@@ -63,9 +63,39 @@ subid=6	eq/lowcut
 
 subid=0 rms level meter
 
-	word 0-3	?
+> fifth and seventh hex both change from 0 to 8 when entering mix mode
+
+	word 0
+		[30]	clock source 0=optical 1=internal
+		[29]	dim button
+		[28]	select button
+		[27]	out button
+		[26]	mix button
+		[25]	set button
+		[24]	in button
+		[20:21]	input 0=ch1/2, 1=ch3/4, 2=opt
+		[16:19]	rotary encoder
+		[8:9]	output 0=ch1/2, 1=phones, 2=opt
+	word 1
+		[0:7]	output 1 vol/pan (0xFF - val<M-b
+		[9:17]	output 2 vol/pan
+	word 2
+		[23:30]	output 4 vol/pan
+		[14:21]	output 3 vol/pan
+		[7:13]	channel 2 gain
+		[0:6]	channel 1 gain
+	word 3
+		[19:23]	channel 3 gain
+		[24:28]	channel 4 gain
+		[9:17]	as2 vol/pan
+		[0:7]	as1 vol/pan
 	word 4-27	input 1-12 rms
 	word 28-43	playback 1-8 rms
+
+output volume
+
+	db = 6 + (val - 0xFF) / 2
+
 subid=1	rms level meter cont.
 
 	word 0-7	playback 9-12 rms
