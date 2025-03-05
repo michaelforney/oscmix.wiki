@@ -2,9 +2,7 @@
 
 ## iPad -> Device
 
-subid=16 with no payload sent every ~0.1 second
-
-subid=0	interface settings?
+### Interface Settings (Sub ID 0)
 
 	[0-15]	mask?
 	[16-30]	new value
@@ -13,17 +11,17 @@ subid=0	interface settings?
 	[6]	eq for record
 	[10]	optical out (0=ADAT 1=SPDIF)
 
-subid=1 mixer
+### Mixer (Sub ID 1)
 
 	[0-11]	26*output + input (0-11 input, 12-23 playback)
 	[12-31]	level (reference 20000000), negative if phase inverted
 
-subid=2	loopback
+### Loopback (Sub ID 2)
 
 	[0-15]	output channel
 	[16]	loopback enabled
 
-subid=3	channel settings?
+### Input Channel Settings (Sub ID 3)
 
 	[0-15]	what changed
 	[16-30]	current state
@@ -34,7 +32,7 @@ subid=3	channel settings?
 	[5]	AN2 pad
 	[15]	AN1->2
 	
-subid=4
+### Input Channel Gain (Sub ID 4)
 
 	[0-15]	channel
 	[16-23]	gain
@@ -84,7 +82,7 @@ the lowest available EQ index is chosen.  When EQ is disabled on a
 channel, that EQ index becomes free again and can be used to enable
 EQ and/or lowcut on another channel.
 
-The next 13 32-bit integers encode the coefficients of the DSP
+The next 13 payload integers encode the coefficients of the DSP
 biquadratic filters used to implement the three EQ bands. These
 coefficients are encoded in 5:27 signed binary fixed point. For
 example, -2.375 is encoded as `11101_101 00000000 00000000 00000000`,
@@ -124,9 +122,13 @@ The coefficient is encoded in payload index 14 as $1 - k$.
 
 [Audio EQ Cookbook]: https://webaudio.github.io/Audio-EQ-Cookbook/audio-eq-cookbook.html
 
+### Request State (Sub ID 16)
+
+subid=16 with no payload sent every ~0.1 second
+
 ## Device -> iPad
 
-subid=0 device state and rms level meter
+### Device State (Sub ID 0)
 
 > fifth and seventh hex both change from 0 to 8 when entering mix mode
 
@@ -161,14 +163,14 @@ output volume
 
 	db = 6 + (val - 0xFF) / 2
 
-subid=1	rms level meter cont.
+### RMS level meter continued. (Sub ID 1)
 
 	word 0-7	playback 9-12 rms
 	word 8-11	fx in rms?
 	word 12-35	output 1-12 rms
 	word 36-39	fx out rms?
 
-subid=2 peak level meter
+### Peak level meter (Sub ID 2)
 
 	word 0-11	input 1-12
 	word 12-23	playback 1-12
