@@ -94,7 +94,7 @@ The coefficients are normalized in both the numerator and denominator,
 and the overall gain is collected into a single coefficient.
 
 ```math
-H(z) = \left(\frac{b_0}{a_0}\right) \frac{1 + \frac{b_1}{b_0} z^-1 + \frac{b_2}{b_0} z^-2}{1 + \frac{a_1}{a_0} z^-1 + \frac{a_2}{a_0} z^-2}
+H(z) = \left(\frac{b_0}{a_0}\right) \frac{1 + \frac{b_1}{b_0} z^{-1} + \frac{b_2}{b_0} z^{-2}}{1 + \frac{a_1}{a_0} z^{-1} + \frac{a_2}{a_0} z^{-2}}
 ```
 
 Using this scheme, we need 4 coefficients per band, plus one
@@ -111,7 +111,7 @@ in a 6 dB/oct, 12 dB/oct, 18 dB/oct or 24 dB/oct low cut filter.
 ```math
 \begin{align*}
 k &= \frac{1}{\frac{2 \pi f_0}{f_s} + 1} \\
-H(z) &= \frac{k - k z^-1}{1 - k z^-1}
+H(z) &= \frac{k - k z^{-1}}{1 - k z^{-1}}
 \end{align*}
 ```
 
