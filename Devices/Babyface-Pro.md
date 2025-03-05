@@ -108,15 +108,15 @@ in a 6 dB/oct, 12 dB/oct, 18 dB/oct or 24 dB/oct low cut filter.
 
 ```math
 \begin{gather*}
-k = \frac{1}{\frac{2 \pi f_0}{f_s} + 1} \\
+k = \frac{1}{\frac{2 \pi c f_0}{f_s} + 1} \\
 H(z) = \frac{k - k z^{-1}}{1 - k z^{-1}}
 \end{gather*}
 ```
 
-$f_0$ is the cutoff frequency in Hz, multiplied by a correction
-factor depending on the filter order, $1, 0.655, 0.528, 0.457$.
-This is done to keep the gain at the cutoff frequency at -3 dB.
-$f_s$ is the sample rate in Hz.
+$f_0$ is the cutoff frequency in Hz, and $f_s$ is the sample rate
+in Hz. $c$ is a correction factor depending on the filter order,
+$1, 0.655, 0.528, 0.457$. This is done to keep the gain at the
+cutoff frequency at -3 dB for each filter order.
 
 The coefficient is encoded in payload index 14 as $1 - k$.
 
