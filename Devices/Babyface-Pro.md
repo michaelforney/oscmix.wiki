@@ -1,6 +1,6 @@
 # Babyface Pro
 
-## iPad -> Device
+## iPad → Device
 
 ### Interface Settings (Sub ID 0)
 
@@ -126,7 +126,7 @@ The coefficient is encoded in payload index 14 as $1 - k$.
 
 subid=16 with no payload sent every ~0.1 second
 
-## Device -> iPad
+## Device → iPad
 
 ### Device State (Sub ID 0)
 
