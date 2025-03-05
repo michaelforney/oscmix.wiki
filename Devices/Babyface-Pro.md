@@ -107,8 +107,10 @@ applied once for each low cut pole bit set earlier. This results
 in a 6 dB/oct, 12 dB/oct, 18 dB/oct or 24 dB/oct low cut filter.
 
 ```math
+\begin{gather*}
 k = \frac{1}{\frac{2 \pi f_0}{f_s} + 1} \\
 H(z) = \frac{k - k z^{-1}}{1 - k z^{-1}}
+\end{gather*}
 ```
 
 $f_0$ is the cutoff frequency in Hz, multiplied by a correction
